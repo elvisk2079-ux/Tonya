@@ -22,8 +22,7 @@ section.page.done{border-color:var(--good)}
 .done .page-head h2::after{content:" 🐟"}
 .task{color:var(--muted);margin:0 0 14px;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{border:2px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;padding:14px 10px;cursor:pointer;text-align:center;font:inherit;color:inherit}
-.card .emoji{font-size:34px;margin-bottom:6px}
+.card{border:2px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;padding:18px 10px;cursor:pointer;text-align:center;font:inherit;color:inherit}
 .card .lab{font-family:var(--display);font-size:19px;font-weight:800;color:var(--navy)}
 .card .extra{display:none;padding:8px 2px 2px;font-size:14px;font-weight:700;color:var(--muted)}
 .card.open .extra{display:block}
@@ -66,22 +65,22 @@ function norm(s){return(s||"").toLowerCase().replace(/[’`]/g,"'").trim().repla
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 const WORDS=[
-["mixes","🥄","смешивает","Tonya mixes the dough with a spoon and then with her hands."],
-["spoon","🥄","ложка","She mixes the dough with a spoon."],
-["uses","✋","использует","She rolls the dough and uses cookie cutters."],
-["First","1️⃣","сначала / во-первых","First, she makes a gingerbread man."],
-["stars","⭐","звёздочки","Then she makes stars, hearts and a small gingerbread house."],
-["hearts","💗","сердечки","Then she makes stars, hearts and a small gingerbread house."],
-["tray","🍪","противень / поднос","Tonya puts the cookies on a tray and bakes them in the oven."],
-["Soon","⏳","скоро","Soon the cookies are golden."],
-["smells warm","🏠","пахнет тепло, уютно","The kitchen smells warm and sweet."],
-["whole kitchen smells wonderful","✨","вся кухня чудесно пахнет","Soon the whole kitchen smells wonderful."]
+["mix","смешивать","Tonya mixes the dough with a spoon and then with her hands."],
+["spoon","ложка","She mixes the dough with a spoon."],
+["use","использовать","She rolls the dough and uses cookie cutters."],
+["First","сначала / во-первых","First, she makes a gingerbread man."],
+["stars","звёздочки","Then she makes stars, hearts and a small gingerbread house."],
+["hearts","сердечки","Then she makes stars, hearts and a small gingerbread house."],
+["tray","противень / поднос","Tonya puts the cookies on a tray and bakes them in the oven."],
+["Soon","скоро","Soon the cookies are golden."],
+["smells warm","пахнет тепло, уютно","The kitchen smells warm and sweet."],
+["whole kitchen smells wonderful","вся кухня чудесно пахнет","Soon the whole kitchen smells wonderful."]
 ];
-(function(){const box=$("cards");WORDS.forEach(([w,emoji,ru,ex])=>{const c=document.createElement("button");c.className="card";c.innerHTML='<div class="emoji">'+emoji+'</div><div class="lab">'+w+'</div><div class="extra">'+ru+'<br>«'+ex+'»<br><span class="say" role="button">🔊 Listen</span></div>';c.onclick=e=>{if(e.target.classList.contains("say")){say(w);return}c.classList.toggle("open");if(box.querySelectorAll(".card.open").length===WORDS.length)award("cards")};box.appendChild(c)})})();
+(function(){const box=$("cards");WORDS.forEach(([w,ru,ex])=>{const c=document.createElement("button");c.className="card";c.innerHTML='<div class="lab">'+w+'</div><div class="extra">'+ru+'<br>«'+ex+'»<br><span class="say" role="button">🔊 Listen</span></div>';c.onclick=e=>{if(e.target.classList.contains("say")){say(w);return}c.classList.toggle("open");if(box.querySelectorAll(".card.open").length===WORDS.length)award("cards")};box.appendChild(c)})})();
 
 function quiz(box,items,fbId,key,msg,render){let n=0;items.forEach((it,i)=>{const q=document.createElement("div");q.className="q";q.innerHTML=render(it,i);const row=document.createElement("div");row.className="opts";shuffle(it.opts).forEach(v=>{const b=document.createElement("button");b.className="opt";b.textContent=v;b.onclick=()=>{if(q.dataset.done)return;if(v===it.a){b.className="opt right";q.dataset.done="1";n++;if(n===items.length){fb(fbId,1,msg);award(key)}}else{b.className="opt wrong";setTimeout(()=>b.className="opt",500)}};row.appendChild(b)});q.appendChild(row);box.appendChild(q)})}
 
-const MTR=[["mixes","смешивает",["смешивает","печёт","режет"]],["spoon","ложка",["ложка","вилка","нож"]],["uses","использует",["использует","теряет","моет"]],["First","сначала",["сначала","потом","наконец"]],["stars","звёздочки",["звёздочки","сердечки","цветочки"]],["hearts","сердечки",["сердечки","звёздочки","кружочки"]],["tray","противень",["противень","тарелка","стол"]],["Soon","скоро",["скоро","вчера","никогда"]]];
+const MTR=[["mix","смешивать",["смешивать","печь","резать"]],["spoon","ложка",["ложка","вилка","нож"]],["use","использовать",["использовать","терять","мыть"]],["First","сначала",["сначала","потом","наконец"]],["stars","звёздочки",["звёздочки","сердечки","цветочки"]],["hearts","сердечки",["сердечки","звёздочки","кружочки"]],["tray","противень",["противень","тарелка","стол"]],["Soon","скоро",["скоро","вчера","никогда"]]];
 quiz($("match"),MTR.map(([w,a,opts])=>({w,a,opts})),"mFb","match","Great! You know all the translations!",it=>'<strong>'+it.w+'</strong>');
 
 function gapTask(box,items,btn,fbId,key,msg){const checks=[];items.forEach(([s,a],i)=>{const l=document.createElement("label");l.innerHTML=(i+1)+'. '+s.replace("___",'<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer '+(i+1)+'">')+' <span class="hint"></span>';const inp=l.querySelector("input"),hint=l.querySelector(".hint");let tries=0;const acc=(Array.isArray(a)?a:[a]);const main=acc[0];inp.oninput=()=>inp.className="";checks.push(()=>{if(acc.includes(norm(inp.value))){inp.className="right";hint.textContent="";return 1}if(!inp.value.trim()){hint.textContent="";return 0}tries++;inp.className="wrong";hint.textContent=tries===1?"Hint: "+main[0]+"…":tries===2?"Hint: "+main.slice(0,Math.ceil(main.length/2))+"…":"Answer: "+main;return 0});box.appendChild(l)});$(btn).onclick=()=>{const n=checks.reduce((s,f)=>s+f(),0);if(n===checks.length){fb(fbId,1,msg);award(key)}else fb(fbId,0,n+" / "+checks.length+" correct. Look at the hints!")}}
